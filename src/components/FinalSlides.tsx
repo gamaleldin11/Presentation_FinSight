@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { 
+import {
   BarChart, Bell, FileText, Upload, Users, ShieldCheck, Activity, Target, MessageSquare, Handshake,
   TrendingUp, Clock, Settings, Building, AlertTriangle, Zap, Coins, Search, LayoutDashboard
 } from 'lucide-react';
@@ -129,13 +129,13 @@ export const ForecastingSlide = () => (
         </motion.div>
       </motion.div>
       <motion.div variants={itemVariants} className="glass-card" style={{ padding: '2rem', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', background: 'linear-gradient(135deg, #f8fafc, #f1f5f9)' }}>
-         <svg width="100%" height="200" viewBox="0 0 400 200">
-           <path d="M 0 150 Q 100 150, 200 100 T 400 20" fill="none" stroke="#cbd5e1" strokeWidth="4" strokeDasharray="5,5" />
-           <path d="M 0 150 Q 100 150, 200 100" fill="none" stroke="#0f172a" strokeWidth="4" />
-           <circle cx="200" cy="100" r="6" fill="#10b981" />
-           <text x="210" y="90" fontSize="12" fill="#10b981" fontWeight="bold">TODAY</text>
-           <text x="350" y="40" fontSize="12" fill="#64748b" fontWeight="bold">AI PROJECTION</text>
-         </svg>
+        <svg width="100%" height="200" viewBox="0 0 400 200">
+          <path d="M 0 150 Q 100 150, 200 100 T 400 20" fill="none" stroke="#cbd5e1" strokeWidth="4" strokeDasharray="5,5" />
+          <path d="M 0 150 Q 100 150, 200 100" fill="none" stroke="#0f172a" strokeWidth="4" />
+          <circle cx="200" cy="100" r="6" fill="#10b981" />
+          <text x="210" y="90" fontSize="12" fill="#10b981" fontWeight="bold">TODAY</text>
+          <text x="350" y="40" fontSize="12" fill="#64748b" fontWeight="bold">AI PROJECTION</text>
+        </svg>
       </motion.div>
     </div>
   </div>
@@ -174,36 +174,266 @@ export const AlertsSlide = () => (
   </div>
 );
 
-// Slide 7: Transaction Viewer
+// Slide 7: Financial Records
 export const TransactionViewerSlide = () => (
   <div className="slide-content">
-    <div className="slide-badge"><BarChart size={14} /> STRUCTURED LEDGER</div>
-    <motion.h1 variants={itemVariants} className="slide-title" style={{ marginTop: '2rem', marginBottom: '3rem' }}>
-      Intelligent <span className="text-gradient">Categorization</span>
+    <div className="slide-badge">
+      <BarChart size={14} /> FINANCIAL RECORDS
+    </div>
+
+    <motion.h1
+      variants={itemVariants}
+      className="slide-title"
+      style={{ marginTop: "2rem", marginBottom: "3rem" }}
+    >
+      Financial <span className="text-gradient">Records</span>
     </motion.h1>
+
     <div className="slide-layout-2col">
-      <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="glass-card" style={{ padding: '1rem' }}>
-        {[
-          { date: 'Oct 12', vendor: 'AWS Cloud', category: 'Software', amt: '-$1,200', type: 'Fixed' },
-          { date: 'Oct 14', vendor: 'Stripe Payout', category: 'Revenue', amt: '+$8,450', type: 'Variable' },
-          { date: 'Oct 15', vendor: 'WeWork', category: 'Rent', amt: '-$4,500', type: 'Fixed' },
-        ].map((tx, idx) => (
-          <motion.div variants={itemVariants} key={idx} style={{ display: 'grid', gridTemplateColumns: '2fr 3fr 2fr 2fr', padding: '1rem', borderBottom: idx < 2 ? '1px solid #e2e8f0' : 'none', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.85rem', color: '#64748b' }}>{tx.date}</span>
-            <span style={{ fontWeight: 600, color: '#0f172a' }}>{tx.vendor}</span>
-            <span style={{ fontSize: '0.85rem', background: '#f1f5f9', padding: '0.25rem 0.5rem', borderRadius: '4px', textAlign: 'center', color: '#475569' }}>{tx.category}</span>
-            <span style={{ fontWeight: 600, color: tx.amt.startsWith('+') ? '#10b981' : '#ef4444', textAlign: 'right' }}>{tx.amt}</span>
-          </motion.div>
-        ))}
-      </motion.div>
-      <motion.div variants={staggerContainer} initial="hidden" animate="visible" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-        <motion.div variants={itemVariants}>
-          <h3 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#0f172a' }}>Zero-Friction Ingestion</h3>
-          <p style={{ color: 'var(--text-muted)', marginTop: '0.5rem' }}>Consolidates bank statements and invoices into a unified ledger.</p>
+      {/* Left Column */}
+      <motion.div
+        variants={staggerContainer}
+        initial="hidden"
+        animate="visible"
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "1.5rem",
+        }}
+      >
+        {/* Summary */}
+        <motion.div
+          variants={itemVariants}
+          className="glass-card"
+          style={{
+            padding: "1.5rem",
+          }}
+        >
+          <h3
+            style={{
+              fontSize: "1.2rem",
+              fontWeight: 700,
+              marginBottom: "1rem",
+              color: "#0f172a",
+            }}
+          >
+            Monthly Cash Flow
+          </h3>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr 1fr",
+              gap: "1rem",
+            }}
+          >
+            <div
+              style={{
+                background: "#ecfdf5",
+                padding: "1rem",
+                borderRadius: "10px",
+                textAlign: "center",
+              }}
+            >
+              <div style={{ fontSize: ".8rem", color: "#065f46" }}>
+                Revenue
+              </div>
+              <div
+                style={{
+                  fontSize: "1.3rem",
+                  fontWeight: 700,
+                  color: "#10b981",
+                }}
+              >
+                $82,450
+              </div>
+            </div>
+
+            <div
+              style={{
+                background: "#fef2f2",
+                padding: "1rem",
+                borderRadius: "10px",
+                textAlign: "center",
+              }}
+            >
+              <div style={{ fontSize: ".8rem", color: "#991b1b" }}>
+                Expenses
+              </div>
+              <div
+                style={{
+                  fontSize: "1.3rem",
+                  fontWeight: 700,
+                  color: "#ef4444",
+                }}
+              >
+                $41,320
+              </div>
+            </div>
+
+            <div
+              style={{
+                background: "#eff6ff",
+                padding: "1rem",
+                borderRadius: "10px",
+                textAlign: "center",
+              }}
+            >
+              <div style={{ fontSize: ".8rem", color: "#1d4ed8" }}>
+                Net Cash Flow
+              </div>
+              <div
+                style={{
+                  fontSize: "1.3rem",
+                  fontWeight: 700,
+                  color: "#2563eb",
+                }}
+              >
+                +$41,130
+              </div>
+            </div>
+          </div>
         </motion.div>
+
+        {/* Transactions Table */}
+        <motion.div
+          variants={itemVariants}
+          className="glass-card"
+          style={{ padding: "1rem" }}
+        >
+          <h3
+            style={{
+              fontSize: "1.1rem",
+              marginBottom: "1rem",
+              color: "#0f172a",
+            }}
+          >
+            Recent Transactions
+          </h3>
+
+          {[
+            {
+              date: "Oct 12",
+              desc: "Stripe Payout",
+              type: "Revenue",
+              amt: "+$8,450",
+            },
+            {
+              date: "Oct 14",
+              desc: "AWS Cloud",
+              type: "Expense",
+              amt: "-$1,200",
+            },
+            {
+              date: "Oct 15",
+              desc: "Office Rent",
+              type: "Expense",
+              amt: "-$4,500",
+            },
+
+          ].map((tx, idx) => (
+            <div
+              key={idx}
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1.2fr 2fr 1.5fr 1fr",
+                padding: ".9rem 0",
+                borderBottom:
+                  idx !== 3 ? "1px solid #e2e8f0" : "none",
+                alignItems: "center",
+              }}
+            >
+              <span style={{ color: "#64748b", fontSize: ".85rem" }}>
+                {tx.date}
+              </span>
+
+              <span style={{ fontWeight: 600 }}>{tx.desc}</span>
+
+              <span
+                style={{
+                  background: "#f1f5f9",
+                  borderRadius: "6px",
+                  padding: ".25rem .5rem",
+                  textAlign: "center",
+                  fontSize: ".8rem",
+                }}
+              >
+                {tx.type}
+              </span>
+
+              <span
+                style={{
+                  textAlign: "right",
+                  fontWeight: 700,
+                  color:
+                    tx.amt.startsWith("+")
+                      ? "#10b981"
+                      : "#ef4444",
+                }}
+              >
+                {tx.amt}
+              </span>
+            </div>
+          ))}
+        </motion.div>
+      </motion.div>
+
+      {/* Right Column */}
+      <motion.div
+        variants={staggerContainer}
+        initial="hidden"
+        animate="visible"
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "2rem",
+        }}
+      >
         <motion.div variants={itemVariants}>
-          <h3 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#0f172a' }}>Cost Classification</h3>
-          <p style={{ color: 'var(--text-muted)', marginTop: '0.5rem' }}>AI automatically tags transactions as Fixed or Variable behavior.</p>
+          <h3
+            style={{
+              fontSize: "1.5rem",
+              fontWeight: 700,
+              color: "#0f172a",
+            }}
+          >
+            Transaction Viewer
+          </h3>
+
+          <p
+            style={{
+              color: "var(--text-muted)",
+              marginTop: ".75rem",
+              lineHeight: 1.7,
+              marginBottom: "2rem",
+            }}
+          >
+            Monitor the company's monthly cash activity through a
+            complete ledger of incoming and outgoing transactions.
+
+          </p>
+        </motion.div>
+
+        <motion.div variants={itemVariants}>
+          <h3
+            style={{
+              fontSize: "1.5rem",
+              fontWeight: 700,
+              color: "#0f172a",
+            }}
+          >
+            Bills Management
+          </h3>
+
+          <p
+            style={{
+              color: "var(--text-muted)",
+              marginTop: ".75rem",
+              lineHeight: 1.7,
+            }}
+          >
+            Monitor bill status and automatically convert paid bills into transactions for accurate cash flow forecasting.
+          </p>
         </motion.div>
       </motion.div>
     </div>
@@ -212,53 +442,375 @@ export const TransactionViewerSlide = () => (
 
 // Slide 8: Upload CSV
 export const UploadCsvSlide = () => (
-  <div className="slide-content" style={{ alignItems: 'center', textAlign: 'center' }}>
-    <div className="slide-badge"><Upload size={14} /> DATA IMPORT</div>
-    <motion.h1 variants={itemVariants} className="slide-title" style={{ marginTop: '2rem', marginBottom: '1rem' }}>
-      Speed, Consistency, <span className="text-gradient">Accuracy</span>
+  <div
+    className="slide-content"
+    style={{ alignItems: "center", textAlign: "center" }}
+  >
+    <div className="slide-badge">
+      <Upload size={14} /> DATA IMPORT
+    </div>
+
+    <motion.h1
+      variants={itemVariants}
+      className="slide-title"
+      style={{ marginTop: "2rem", marginBottom: "1rem" }}
+    >
+      Import Financial <span className="text-gradient">Data</span>
     </motion.h1>
-    <motion.p variants={itemVariants} style={{ fontSize: '1.25rem', color: 'var(--text-muted)', marginBottom: '3rem', maxWidth: '700px' }}>
-      Upload raw bank statements. FinSight extracts, categorizes, and synchronizes the data instantly.
+
+    <motion.p
+      variants={itemVariants}
+      style={{
+        fontSize: "1.2rem",
+        color: "var(--text-muted)",
+        marginBottom: "3rem",
+        maxWidth: "750px",
+      }}
+    >
+      Upload transaction or invoice CSV files to instantly populate
+      your financial records and improve cash flow forecasting.
     </motion.p>
-    <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="glass-card" style={{ width: '100%', maxWidth: '600px', padding: '4rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem', border: '2px dashed #cbd5e1' }}>
-      <motion.div variants={itemVariants} style={{ background: '#f0f9ff', padding: '1.5rem', borderRadius: '50%' }}>
-        <Upload size={48} color="#0284c7" />
+
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "1fr 1fr",
+        gap: "2rem",
+        width: "100%",
+        maxWidth: "900px",
+      }}
+    >
+      {/* Transactions Upload */}
+      <motion.div
+        variants={itemVariants}
+        className="glass-card"
+        style={{
+          padding: "3rem 2rem",
+          border: "2px dashed #cbd5e1",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: "1rem",
+        }}
+      >
+        <div
+          style={{
+            background: "#ecfeff",
+            padding: "1.25rem",
+            borderRadius: "50%",
+          }}
+        >
+          <Upload size={42} color="#0891b2" />
+        </div>
+
+        <h3
+          style={{
+            fontSize: "1.35rem",
+            fontWeight: 700,
+            color: "#0f172a",
+          }}
+        >
+          Transactions
+        </h3>
+
+        <p style={{ color: "#64748b" }}>
+          Import bank transaction CSV files to build your cash flow
+          history and financial reports.
+        </p>
       </motion.div>
-      <motion.h3 variants={itemVariants} style={{ fontSize: '1.5rem', fontWeight: 600, color: '#0f172a' }}>Drag & Drop CSV</motion.h3>
-      <motion.p variants={itemVariants} style={{ color: '#64748b' }}>Bank Statements or Invoices</motion.p>
-    </motion.div>
+
+      {/* Bills Upload */}
+      <motion.div
+        variants={itemVariants}
+        className="glass-card"
+        style={{
+          padding: "3rem 2rem",
+          border: "2px dashed #cbd5e1",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: "1rem",
+        }}
+      >
+        <div
+          style={{
+            background: "#fef3c7",
+            padding: "1.25rem",
+            borderRadius: "50%",
+          }}
+        >
+          <Upload size={42} color="#d97706" />
+        </div>
+
+        <h3
+          style={{
+            fontSize: "1.35rem",
+            fontWeight: 700,
+            color: "#0f172a",
+          }}
+        >
+          Bills & Invoices
+        </h3>
+
+        <p style={{ color: "#64748b" }}>
+          Import invoice CSV files to track paid and unpaid bills and
+          support future cash flow predictions.
+        </p>
+      </motion.div>
+    </div>
   </div>
 );
-
 // Slide 9: User Roles
+// Slide: User Roles
 export const UserRolesSlide = () => (
   <div className="slide-content">
-    <div className="slide-badge"><Users size={14} /> PERMISSIONS</div>
-    <motion.h1 variants={itemVariants} className="slide-title" style={{ marginTop: '2rem', marginBottom: '3rem' }}>
+    <div className="slide-badge">
+      <Users size={14} /> ROLE-BASED ACCESS
+    </div>
+
+    <motion.h1
+      variants={itemVariants}
+      className="slide-title"
+      style={{ marginTop: "2rem", marginBottom: "1rem" }}
+    >
       Collaborative <span className="text-gradient">Workspaces</span>
     </motion.h1>
-    <motion.div variants={staggerContainer} initial="hidden" animate="visible" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
-      <motion.div variants={itemVariants} className="glass-card" style={{ borderTop: '4px solid #0284c7' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-          <Building size={32} color="#0284c7" />
-          <h3 style={{ fontSize: '1.75rem', fontWeight: 700, color: '#0f172a' }}>Owner</h3>
+
+    <motion.p
+      variants={itemVariants}
+      style={{
+        textAlign: "center",
+        fontSize: "1.15rem",
+        color: "var(--text-muted)",
+        marginBottom: "3rem",
+        maxWidth: "750px",
+        alignSelf: "center",
+      }}
+    >
+      FinSight uses role-based access control to ensure every user has
+      the right permissions while keeping financial data secure.
+    </motion.p>
+
+    <motion.div
+      variants={staggerContainer}
+      initial="hidden"
+      animate="visible"
+      style={{
+        display: "grid",
+        gridTemplateColumns: "1fr 1fr",
+        gap: "2rem",
+        width: "100%",
+      }}
+    >
+      {/* ================= OWNER ================= */}
+      <motion.div
+        variants={itemVariants}
+        className="glass-card"
+        style={{
+          padding: "2rem",
+          borderTop: "5px solid #0284c7",
+          display: "flex",
+          flexDirection: "column",
+          gap: "1.5rem",
+        }}
+      >
+        {/* Header */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "1rem",
+          }}
+        >
+          <div
+            style={{
+              width: "64px",
+              height: "64px",
+              borderRadius: "50%",
+              background: "#e0f2fe",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <Building size={32} color="#0284c7" />
+          </div>
+
+          <div>
+            <h3
+              style={{
+                fontSize: "1.7rem",
+                fontWeight: 700,
+                color: "#0f172a",
+                margin: 0,
+              }}
+            >
+              Owner
+            </h3>
+
+            <p
+              style={{
+                color: "#64748b",
+                margin: "0.25rem 0 0",
+              }}
+            >
+              Company Administrator
+            </p>
+          </div>
         </div>
-        <ul className="slide-bullets" style={{ fontSize: '1.1rem' }}>
-          <li className="bullet-item">Full Company Control</li>
-          <li className="bullet-item">Run Forecasts & Scenarios</li>
-          <li className="bullet-item">Manage Accountants & Settings</li>
-        </ul>
+
+        {/* Permission Chips */}
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "0.75rem",
+          }}
+        >
+          {[
+            "Dashboard",
+            "Forecasting",
+            "Scenarios",
+            "AI Assistant",
+            "Manage Users",
+            "Settings",
+          ].map((item) => (
+            <div
+              key={item}
+              style={{
+                padding: "0.55rem 0.9rem",
+                background: "#eff6ff",
+                borderRadius: "999px",
+                color: "#1e40af",
+                fontWeight: 600,
+                fontSize: "0.9rem",
+              }}
+            >
+              ✓ {item}
+            </div>
+          ))}
+        </div>
+
+        {/* Access Badge */}
+        <div
+          style={{
+            marginTop: "auto",
+            display: "inline-flex",
+            width: "fit-content",
+            padding: "0.5rem 1rem",
+            background: "#0284c7",
+            color: "white",
+            borderRadius: "999px",
+            fontWeight: 600,
+          }}
+        >
+          Full Access
+        </div>
       </motion.div>
-      <motion.div variants={itemVariants} className="glass-card" style={{ borderTop: '4px solid #10b981' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-          <FileText size={32} color="#10b981" />
-          <h3 style={{ fontSize: '1.75rem', fontWeight: 700, color: '#0f172a' }}>Accountant</h3>
+
+      {/* ================= ACCOUNTANT ================= */}
+      <motion.div
+        variants={itemVariants}
+        className="glass-card"
+        style={{
+          padding: "2rem",
+          borderTop: "5px solid #10b981",
+          display: "flex",
+          flexDirection: "column",
+          gap: "1.5rem",
+        }}
+      >
+        {/* Header */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "1rem",
+          }}
+        >
+          <div
+            style={{
+              width: "64px",
+              height: "64px",
+              borderRadius: "50%",
+              background: "#dcfce7",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <FileText size={32} color="#10b981" />
+          </div>
+
+          <div>
+            <h3
+              style={{
+                fontSize: "1.7rem",
+                fontWeight: 700,
+                color: "#0f172a",
+                margin: 0,
+              }}
+            >
+              Accountant
+            </h3>
+
+            <p
+              style={{
+                color: "#64748b",
+                margin: "0.25rem 0 0",
+              }}
+            >
+              Financial Operations
+            </p>
+          </div>
         </div>
-        <ul className="slide-bullets" style={{ fontSize: '1.1rem' }}>
-          <li className="bullet-item">Upload CSVs & Invoices</li>
-          <li className="bullet-item">View Dashboards</li>
-          <li className="bullet-item">Use AI Assistant</li>
-        </ul>
+
+        {/* Permission Chips */}
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "0.75rem",
+          }}
+        >
+          {[
+            "Dashboard",
+            "Transactions",
+            "Bills",
+            "CSV Upload",
+            "AI Assistant",
+          ].map((item) => (
+            <div
+              key={item}
+              style={{
+                padding: "0.55rem 0.9rem",
+                background: "#ecfdf5",
+                borderRadius: "999px",
+                color: "#047857",
+                fontWeight: 600,
+                fontSize: "0.9rem",
+              }}
+            >
+              ✓ {item}
+            </div>
+          ))}
+        </div>
+
+        {/* Access Badge */}
+        <div
+          style={{
+            marginTop: "auto",
+            display: "inline-flex",
+            width: "fit-content",
+            padding: "0.5rem 1rem",
+            background: "#10b981",
+            color: "white",
+            borderRadius: "999px",
+            fontWeight: 600,
+          }}
+        >
+          Operational Access
+        </div>
       </motion.div>
     </motion.div>
   </div>
@@ -320,13 +872,13 @@ export const SimulatorSlide = () => (
     </motion.h1>
     <div className="slide-layout-2col">
       <motion.div variants={itemVariants} className="glass-card" style={{ padding: '3rem', display: 'flex', flexDirection: 'column', alignItems: 'center', background: '#f8fafc' }}>
-         <svg width="100%" height="150" viewBox="0 0 300 150">
-           <path d="M 0 75 L 100 75" stroke="#94a3b8" strokeWidth="4" />
-           <path d="M 100 75 Q 150 75, 200 30 L 300 30" fill="none" stroke="#10b981" strokeWidth="4" />
-           <path d="M 100 75 Q 150 75, 200 120 L 300 120" fill="none" stroke="#ef4444" strokeWidth="4" />
-           <circle cx="100" cy="75" r="8" fill="#0284c7" />
-           <text x="70" y="55" fontSize="14" fill="#0f172a" fontWeight="bold">Decision</text>
-         </svg>
+        <svg width="100%" height="150" viewBox="0 0 300 150">
+          <path d="M 0 75 L 100 75" stroke="#94a3b8" strokeWidth="4" />
+          <path d="M 100 75 Q 150 75, 200 30 L 300 30" fill="none" stroke="#10b981" strokeWidth="4" />
+          <path d="M 100 75 Q 150 75, 200 120 L 300 120" fill="none" stroke="#ef4444" strokeWidth="4" />
+          <circle cx="100" cy="75" r="8" fill="#0284c7" />
+          <text x="70" y="55" fontSize="14" fill="#0f172a" fontWeight="bold">Decision</text>
+        </svg>
       </motion.div>
       <motion.div variants={staggerContainer} initial="hidden" animate="visible" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         <motion.div variants={itemVariants}>
@@ -387,7 +939,7 @@ export const RealTimeEdgeSlide = () => (
       </motion.div>
       <motion.h3 variants={itemVariants} style={{ fontSize: '1.75rem', fontWeight: 700, color: '#0f172a' }}>SignalR Push Technology</motion.h3>
       <motion.p variants={itemVariants} style={{ fontSize: '1.25rem', color: 'var(--text-muted)' }}>
-        Dashboards automatically refresh when forecasts are generated or alerts are detected. 
+        Dashboards automatically refresh when forecasts are generated or alerts are detected.
         No manual reloading required. You always have the latest business insights.
       </motion.p>
     </motion.div>
@@ -420,19 +972,19 @@ export const FutureWorkSlide = () => (
 // Slide 16: The Grand Canvas
 export const GrandCanvasSlide = () => (
   <div className="slide-content" style={{ maxWidth: '1400px', width: '100%', height: '100%', padding: '0 2rem' }}>
-    <motion.h1 
+    <motion.h1
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
-      className="slide-title" 
+      className="slide-title"
       style={{ fontSize: '2.5rem', marginBottom: '2rem', textAlign: 'center' }}
     >
       The <span className="text-gradient">Business Model Canvas</span>
     </motion.h1>
-    
-    <motion.div 
-      variants={staggerContainer} 
-      initial="hidden" 
+
+    <motion.div
+      variants={staggerContainer}
+      initial="hidden"
       animate="visible"
       style={{
         display: 'grid',
@@ -445,7 +997,7 @@ export const GrandCanvasSlide = () => (
     >
       {/* Light mode canvas blocks */}
       <motion.div variants={itemVariants} className="glass-card" style={{ gridColumn: '1 / 3', gridRow: '1 / 4', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', borderTop: '4px solid #38bdf8' }}>
-        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Handshake size={16}/> Key Partners</h3>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Handshake size={16} /> Key Partners</h3>
         <ul style={{ fontSize: '0.85rem', color: '#64748b', paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           <li>Nixtla (TimeGPT)</li>
           <li>Anthropic / Groq</li>
@@ -456,7 +1008,7 @@ export const GrandCanvasSlide = () => (
       </motion.div>
 
       <motion.div variants={itemVariants} className="glass-card" style={{ gridColumn: '3 / 5', gridRow: '1 / 3', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', borderTop: '4px solid #fbbf24' }}>
-        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f59e0b', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Activity size={16}/> Key Activities</h3>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f59e0b', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Activity size={16} /> Key Activities</h3>
         <ul style={{ fontSize: '0.85rem', color: '#64748b', paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           <li>AI Pipeline Ops</li>
           <li>Model Accuracy Tracking</li>
@@ -465,7 +1017,7 @@ export const GrandCanvasSlide = () => (
       </motion.div>
 
       <motion.div variants={itemVariants} className="glass-card" style={{ gridColumn: '3 / 5', gridRow: '3 / 4', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', borderTop: '4px solid #a855f7' }}>
-        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#a855f7', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Search size={16}/> Key Resources</h3>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#a855f7', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Search size={16} /> Key Resources</h3>
         <ul style={{ fontSize: '0.85rem', color: '#64748b', paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           <li>Forecast Pipeline</li>
           <li>Context Envelope IP</li>
@@ -473,7 +1025,7 @@ export const GrandCanvasSlide = () => (
       </motion.div>
 
       <motion.div variants={itemVariants} className="glass-card" style={{ gridColumn: '5 / 7', gridRow: '1 / 4', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', borderTop: '4px solid #10b981', background: '#f0fdf4' }}>
-        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#10b981', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Target size={16}/> Value Proposition</h3>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#10b981', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Target size={16} /> Value Proposition</h3>
         <p style={{ fontSize: '1rem', fontWeight: 600, fontStyle: 'italic', color: '#0f172a' }}>"See the future before it happens."</p>
         <ul style={{ fontSize: '0.85rem', color: '#64748b', paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           <li>90-Day AI Forecasting</li>
@@ -484,7 +1036,7 @@ export const GrandCanvasSlide = () => (
       </motion.div>
 
       <motion.div variants={itemVariants} className="glass-card" style={{ gridColumn: '7 / 9', gridRow: '1 / 3', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', borderTop: '4px solid #f43f5e' }}>
-        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f43f5e', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Users size={16}/> Relationships</h3>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f43f5e', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Users size={16} /> Relationships</h3>
         <ul style={{ fontSize: '0.85rem', color: '#64748b', paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           <li>Automated Self-Service</li>
           <li>AI-Powered Assistance</li>
@@ -493,7 +1045,7 @@ export const GrandCanvasSlide = () => (
       </motion.div>
 
       <motion.div variants={itemVariants} className="glass-card" style={{ gridColumn: '7 / 9', gridRow: '3 / 4', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', borderTop: '4px solid #38bdf8' }}>
-        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Upload size={16}/> Channels</h3>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Upload size={16} /> Channels</h3>
         <ul style={{ fontSize: '0.85rem', color: '#64748b', paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           <li>Product-Led Growth</li>
           <li>App Marketplaces</li>
@@ -501,7 +1053,7 @@ export const GrandCanvasSlide = () => (
       </motion.div>
 
       <motion.div variants={itemVariants} className="glass-card" style={{ gridColumn: '9 / 11', gridRow: '1 / 4', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', borderTop: '4px solid #fbbf24' }}>
-        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f59e0b', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Building size={16}/> Cust. Segments</h3>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f59e0b', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Building size={16} /> Cust. Segments</h3>
         <ul style={{ fontSize: '0.85rem', color: '#64748b', paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
           <li><strong>Primary:</strong> SME Owners</li>
           <li><strong>Secondary:</strong> Accountants</li>
@@ -510,7 +1062,7 @@ export const GrandCanvasSlide = () => (
       </motion.div>
 
       <motion.div variants={itemVariants} className="glass-card" style={{ gridColumn: '1 / 6', gridRow: '4 / 5', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', borderTop: '4px solid #ef4444' }}>
-        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#ef4444', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><AlertTriangle size={16}/> Cost Structure</h3>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#ef4444', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><AlertTriangle size={16} /> Cost Structure</h3>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: '#64748b', marginTop: '0.5rem' }}>
           <span><strong>20-30%</strong> AI APIs</span>
           <span><strong>10-15%</strong> Cloud Infra</span>
@@ -519,7 +1071,7 @@ export const GrandCanvasSlide = () => (
       </motion.div>
 
       <motion.div variants={itemVariants} className="glass-card" style={{ gridColumn: '6 / 11', gridRow: '4 / 5', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', borderTop: '4px solid #10b981' }}>
-        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#10b981', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Coins size={16}/> Revenue Streams</h3>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#10b981', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Coins size={16} /> Revenue Streams</h3>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: '#64748b', marginTop: '0.5rem' }}>
           <span><strong>$49-$349/mo</strong> SaaS Subs</span>
           <span><strong>$99/seat</strong> Partner B2B</span>

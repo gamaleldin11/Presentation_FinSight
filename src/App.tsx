@@ -28,14 +28,14 @@ const slides = [
   DashboardSlide,
   ForecastingSlide,
   AlertsSlide,
-  TransactionViewerSlide,
   UploadCsvSlide,
+  TransactionViewerSlide,
   UserRolesSlide,
   AdminSlide,
   SecuritySlide,
   SimulatorSlide,
-  CompetitorsSlide,
   RealTimeEdgeSlide,
+  CompetitorsSlide,
   FutureWorkSlide,
   GrandCanvasSlide,
   ConclusionSlide
@@ -136,13 +136,13 @@ function App() {
 
   return (
     <div ref={containerRef} className={`app-container ${isFullscreen ? 'is-fullscreen' : ''}`}>
-      
+
       {/* Background Grid */}
       <div className="bg-grid" />
 
       {/* Presentation Viewer */}
-      <main 
-        className="presentation-viewer" 
+      <main
+        className="presentation-viewer"
         style={{ width: '100vw', height: '100vh', cursor: 'pointer' }}
         onClick={(e) => {
           if (e.clientX < window.innerWidth / 2) {
@@ -172,7 +172,7 @@ function App() {
         </AnimatePresence>
 
       </main>
-      
+
     </div>
   );
 }
